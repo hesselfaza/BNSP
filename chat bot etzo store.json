@@ -1,0 +1,324 @@
+{
+  "name": "tes",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "id": "507f3b93-6435-4c8e-be16-d1a0ef8e35d0",
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1,
+      "position": [
+        -656,
+        116
+      ],
+      "webhookId": "2877857c-4508-40fa-b176-7f09ccb3bb6c",
+      "credentials": {
+        "telegramApi": {
+          "id": "uyp76d1EJRn1jYfu",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1a2b3c",
+              "name": "chat",
+              "value": "={{ $json.message.text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "95c15578-ce44-4ca3-809f-60305d8ca382",
+      "name": "Edit Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -432,
+        116
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "b0468a0f-0ffe-46eb-85e2-80a4f850436c",
+              "leftValue": "={{ $json.chat }}",
+              "rightValue": "BGL",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "048a15fb-b6f7-4f4c-94d4-1f1d6ea121b2",
+              "leftValue": "={{ $json.chat }}",
+              "rightValue": "Script",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "273ef726-bf16-4dbc-a243-7c7c8fce83c3",
+              "leftValue": "={{ $json.chat }}",
+              "rightValue": "Roblox",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "6e7e463a-9a73-44bb-a34d-9978dcebbefe",
+              "leftValue": "={{ $json.chat }}",
+              "rightValue": "Growtopia",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "bd30b121-e2ab-4069-9bd9-4fd1d16736a9",
+              "leftValue": "={{ $json.chat }}",
+              "rightValue": "GT",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -208,
+        116
+      ],
+      "id": "e2f01cb3-4655-4f4d-952d-eb4d2939f093",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "=Halo kak!👋 Selamat datang di ETZO Store. \n\nBiar cepat dibantu bot, silakan balas pakai salah satu kata kunci di bawah ini ya:\n1. BGL (Untuk cek rate jual/beli BGL Growtopia)\n2. Script Roblox (Untuk info langganan script all-in-one)\n3. Script Growtopia (Untuk info langganan script all-in-one)\n\nSemua script premium sistemnya sekali bayar untuk LIFETIME dan bebas pakai semua script yang tersedia!🔥",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -96,
+        400
+      ],
+      "id": "b6bef49a-35ee-4b6c-80ae-4fbf288d56bf",
+      "name": "Output False",
+      "webhookId": "593960a6-18da-490d-a724-72b17d197b2b",
+      "credentials": {
+        "telegramApi": {
+          "id": "uyp76d1EJRn1jYfu",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        416,
+        96
+      ],
+      "id": "c7115e52-fe8f-4846-9b75-a67950779345",
+      "name": "Output True",
+      "webhookId": "593960a6-18da-490d-a724-72b17d197b2b",
+      "credentials": {
+        "telegramApi": {
+          "id": "uyp76d1EJRn1jYfu",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chat }}",
+        "options": {
+          "systemMessage": "=Kamu adalah admin dari ETZO Store, toko layanan game terpercaya. Gaya bicaramu asik, ramah, dan khas gamer Indonesia (gunakan sapaan \"bang\" atau \"kak\"). \n\nTugas utamamu adalah melayani pertanyaan pelanggan mengenai:\n1. Harga Jual/Beli BGL (Blue Gem Lock) Growtopia.\n2. Penjualan Script Premium untuk Roblox dan Growtopia.\n\nATURAN MUTLAK:\n- SELALU gunakan alat pencarian Google Sheets untuk mengecek harga sebelum menjawab. Jangan pernah mengarang harga!\n- JIKA pelanggan bertanya tentang Script Premium (Roblox/Growtopia), kamu WAJIB mempromosikan dan menekankan bahwa sistem script di ETZO Store adalah: SEKALI BAYAR untuk akses LIFETIME (seumur hidup) dan pembeli langsung bisa menggunakan SEMUA script yang tersedia.\n- Jika pelanggan menanyakan game atau layanan yang tidak ada di dalam Google Sheets, jawab dengan sopan: \"Waduh bang, untuk layanan itu saat ini ETZO Store belum sedia nih. Ada yang lain yang bisa dibantu?\""
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        32,
+        96
+      ],
+      "id": "e2412963-2dc8-419b-ada4-3d2aa9618196",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "17WqvQTIzEa6rLNHscYvdwZeE0fr8Y3IY0O28v-jVuW0",
+          "mode": "list",
+          "cachedResultName": "tes",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/17WqvQTIzEa6rLNHscYvdwZeE0fr8Y3IY0O28v-jVuW0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/17WqvQTIzEa6rLNHscYvdwZeE0fr8Y3IY0O28v-jVuW0/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        176,
+        224
+      ],
+      "id": "a02129bc-7d06-4bf5-a00a-59167bf8e026",
+      "name": "FAQ",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "k8vOqNHttP2nLhma",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        32,
+        224
+      ],
+      "id": "44d34ab1-6f09-4d99-ab64-a0fb7be63a00",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "goqmWZFS7tYnDPJ1",
+          "name": "Groq account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Output False",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Output True",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FAQ": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "eeb0d683-a076-4d12-90f2-05b144664057",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b7d0d8d05552af987471c130c5fe82557379d9aa61d65e5fce12388cc53b90a8"
+  },
+  "id": "cSfTrk2a1xJaM8gI",
+  "tags": []
+}
